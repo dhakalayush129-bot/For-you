@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Her ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #3a1c2a;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .heart {
+      color: #e63946;
+      font-size: 1.5rem;
+      animation: beat 1.5s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .heart-fall {
+      position: fixed;
+      top: -10px;
+      color: #e63946;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+</style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <div class="card">
+    <h1>For You <span class="heart">❤</span></h1>
+    <p>
+I love you in ways words can barely explain,
+In quiet moments, in joy, and even in pain.
+
+You are my sunrise, my calm, my home,
+With you beside me, I am never alone.
+
+In your smile, I find my brightest day,
+In your voice, my worries fade away.
+
+No matter the distance, no matter the time,
+My heart is forever and always yours, intertwined.
+
+I choose you today, tomorrow, and all that will be,
+Because loving you is the best part of me.
+    </p>
+    <div class="footer">— With all my love</div>
+  </div>
+  <script>
+    const heartsCount = 30;
+    for (let i = 0; i < heartsCount; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
